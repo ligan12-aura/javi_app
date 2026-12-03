@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T16:18:20+00:00",
+  "title": "Design System: Consulta · Ps. Javi",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "paper-tint": {
+        "role": "neutral",
+        "displayName": "Tinted Paper",
+        "canonical": "#fff6fa",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "paper-hover": {
+        "role": "neutral",
+        "displayName": "Hover Paper",
+        "canonical": "#fffafc",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "pink": {
+        "role": "primary",
+        "displayName": "Fluoro Riso Pink",
+        "canonical": "#ff3d8b",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "pink-hover": {
+        "role": "primary",
+        "displayName": "Pink Hover",
+        "canonical": "#ff5a9d",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "pink-deep": {
+        "role": "primary",
+        "displayName": "Pressed Pink",
+        "canonical": "#e0186e",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "pink-text": {
+        "role": "primary",
+        "displayName": "Pink Text",
+        "canonical": "#a30f50",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "pink-300": {
+        "role": "primary",
+        "displayName": "Pink 300",
+        "canonical": "#ff94bf",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "pink-200": {
+        "role": "primary",
+        "displayName": "Pink 200",
+        "canonical": "#ffc2dc",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "pink-100": {
+        "role": "primary",
+        "displayName": "Pink 100",
+        "canonical": "#ffe3ef",
+        "tonalRamp": [
+          "#5c0a2e",
+          "#8f0f47",
+          "#e0186e",
+          "#ff3d8b",
+          "#ff94bf",
+          "#ffc2dc",
+          "#ffe3ef",
+          "#fff6fa"
+        ]
+      },
+      "plum": {
+        "role": "secondary",
+        "displayName": "Deep Plum Ink",
+        "canonical": "#4a1438",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "plum-2": {
+        "role": "secondary",
+        "displayName": "Plum Hover",
+        "canonical": "#6e2a57",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "plum-60": {
+        "role": "secondary",
+        "displayName": "Plum Meta",
+        "canonical": "#8a5a78",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "plum-200": {
+        "role": "secondary",
+        "displayName": "Plum 200",
+        "canonical": "#e2cbd8",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "plum-100": {
+        "role": "secondary",
+        "displayName": "Plum 100",
+        "canonical": "#f3e7ee",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#ecd6e2",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Hairline",
+        "canonical": "#f5e8ef",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#3a0f2c",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#7a4f6a",
+        "tonalRamp": [
+          "#2a0a20",
+          "#3a0f2c",
+          "#4a1438",
+          "#6e2a57",
+          "#8a5a78",
+          "#e2cbd8",
+          "#f3e7ee",
+          "#fbf5f8"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Settled Green",
+        "canonical": "#1f7a55",
+        "tonalRamp": [
+          "#0b2e20",
+          "#134d36",
+          "#1f7a55",
+          "#2f9a6d",
+          "#6cc19b",
+          "#a8dcc4",
+          "#e3f4ec",
+          "#f3faf6"
+        ]
+      },
+      "ok-bg": {
+        "role": "tertiary",
+        "displayName": "Settled Green Ground",
+        "canonical": "#e3f4ec",
+        "tonalRamp": [
+          "#0b2e20",
+          "#134d36",
+          "#1f7a55",
+          "#2f9a6d",
+          "#6cc19b",
+          "#a8dcc4",
+          "#e3f4ec",
+          "#f3faf6"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Amber",
+        "canonical": "#9a5b00",
+        "tonalRamp": [
+          "#3a2200",
+          "#633b00",
+          "#9a5b00",
+          "#c27a10",
+          "#e3a948",
+          "#f4cf8c",
+          "#fff1d6",
+          "#fff9ec"
+        ]
+      },
+      "warn-bg": {
+        "role": "tertiary",
+        "displayName": "Amber Ground",
+        "canonical": "#fff1d6",
+        "tonalRamp": [
+          "#3a2200",
+          "#633b00",
+          "#9a5b00",
+          "#c27a10",
+          "#e3a948",
+          "#f4cf8c",
+          "#fff1d6",
+          "#fff9ec"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Owed Red",
+        "canonical": "#b3123f",
+        "tonalRamp": [
+          "#42061a",
+          "#740b2a",
+          "#b3123f",
+          "#d83a63",
+          "#ec8aa2",
+          "#f6bccb",
+          "#ffe0e8",
+          "#fff3f6"
+        ]
+      },
+      "bad-bg": {
+        "role": "tertiary",
+        "displayName": "Owed Red Ground",
+        "canonical": "#ffe0e8",
+        "tonalRamp": [
+          "#42061a",
+          "#740b2a",
+          "#b3123f",
+          "#d83a63",
+          "#ec8aa2",
+          "#f6bccb",
+          "#ffe0e8",
+          "#fff3f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and the patient name (Bricolage 750, plum)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Agenda guide words naming the range in view."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sheet titles, section titles and big date numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Working text; 14px in tables and notes; inputs at 16px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, chips, segmented control."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tags, status pills, table heads; tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgb(74 20 56 / .06), 0 6px 18px -6px rgb(74 20 56 / .18)",
+        "purpose": "Hovered agenda event block."
+      },
+      {
+        "name": "float",
+        "value": "0 2px 6px rgb(74 20 56 / .08), 0 24px 48px -16px rgb(74 20 56 / .35)",
+        "purpose": "Sheets, confirm dialogs, FAB, toasts, login card."
+      },
+      {
+        "name": "pressed-tab",
+        "value": "0 1px 3px rgb(74 20 56 / .15)",
+        "purpose": "Selected segment in a segmented control."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgb(255 61 139 / .18)",
+        "purpose": "Focused input, with pink border."
+      },
+      {
+        "name": "backdrop",
+        "value": "rgb(58 15 44 / .32)",
+        "purpose": "Dialog and sheet backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Sheet, toast, event hover and ink-in easing."
+      },
+      {
+        "name": "state",
+        "value": ".15s",
+        "purpose": "Hover and focus colour transitions."
+      },
+      {
+        "name": "sheet-in",
+        "value": ".35s; translateX(40px) desktop, translateY(60px) phone",
+        "purpose": "Sheet entrance."
+      },
+      {
+        "name": "ink-in",
+        "value": ".7s scaleX from left",
+        "purpose": "Paid ink printing onto the owed bar."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations .01ms",
+        "purpose": "All animation collapses under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "full-rail",
+        "value": ">1100px"
+      },
+      {
+        "name": "icon-rail",
+        "value": "761px-1100px"
+      },
+      {
+        "name": "phone",
+        "value": "<=760px"
+      }
+    ],
+    "texture": {
+      "halftone": "radial-gradient(circle, #ff3d8b 1.15px, transparent 1.45px)",
+      "sizes": {
+        "event-and-tab": "5px",
+        "small-swatch-and-bar": "4px",
+        "rail-grain-and-login": "7px"
+      }
+    },
+    "layout": {
+      "rail-w": "232px (76px icon rail)",
+      "tab-h": "64px",
+      "hour-h": "56px",
+      "sheet-w": "min(520px, 100vw)"
+    },
+    "brandAssets": [
+      {
+        "name": "Sun with pink psi",
+        "path": "icons/icon.svg",
+        "usage": "User-supplied logo; circular brand mark with a 2px pink ring in the rail and login card. Use as supplied; never recolour or redraw."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "One per view: Nueva sesión, Registrar pago, Guardar. Plum text on pink.",
+      "html": "<button class=\"ds-btn-primary\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> Nueva sesión</button>",
+      "css": ".ds-i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}.ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font:600 14px/1 Figtree,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;background:#ff3d8b;border:1px solid #ff3d8b;color:#4a1438;} .ds-btn-primary:hover{background:#ff5a9d;border-color:#ff5a9d;} .ds-btn-primary:active{transform:translateY(1px);} .ds-btn-primary:focus-visible{outline:2px solid #ff3d8b;outline-offset:2px;}"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Secondary actions and navigation (Hoy, prev/next).",
+      "html": "<button class=\"ds-btn\">Hoy</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font:600 14px/1 Figtree,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;background:#fff;border:1px solid #e2cbd8;color:#4a1438;} .ds-btn:hover{background:#fff6fa;border-color:#ff94bf;} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:2px solid #ff3d8b;outline-offset:2px;}"
+    },
+    {
+      "name": "Plum Button",
+      "kind": "button",
+      "description": "Strong secondary action in plum ink.",
+      "html": "<button class=\"ds-btn-plum\">Guardar nota</button>",
+      "css": ".ds-btn-plum{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font:600 14px/1 Figtree,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;background:#4a1438;border:1px solid #4a1438;color:#fff;} .ds-btn-plum:hover{background:#6e2a57;border-color:#6e2a57;} .ds-btn-plum:focus-visible{outline:2px solid #ff3d8b;outline-offset:2px;}"
+    },
+    {
+      "name": "Place Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter by place; the swatch carries the place ink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-sw ds-sion\"></span>Sion</button><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-sw ds-bethel\"></span>Bethel</button><button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-sw ds-part\"></span>Particular</button></div>",
+      "css": ".ds-chips{display:flex;gap:6px;flex-wrap:wrap;} .ds-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #ecd6e2;background:#fff;color:#4a1438;border-radius:999px;padding:5px 12px 5px 8px;font:600 13px Figtree,system-ui,sans-serif;min-height:32px;cursor:pointer;} .ds-chip[aria-pressed=\"true\"]{border-color:#e2cbd8;background:#fff6fa;} .ds-chip[aria-pressed=\"false\"]{color:#8a5a78;} .ds-chip[aria-pressed=\"false\"] .ds-sw{opacity:.35;} .ds-chip:focus-visible{outline:2px solid #ff3d8b;outline-offset:2px;} .ds-sw{width:14px;height:14px;border-radius:50%;flex:none;} .ds-sion{background:#ff3d8b;} .ds-bethel{background:#4a1438;} .ds-part{background:#ffe3ef radial-gradient(circle, #ff3d8b 1.15px, transparent 1.45px);background-size:4px 4px;box-shadow:inset 0 0 0 1.5px #ff3d8b;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field; pink border and halo on focus.",
+      "html": "<label class=\"ds-field\"><span>Paciente</span><input placeholder=\"Nombre y apellido\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:5px;font-family:Figtree,system-ui,sans-serif;} .ds-field span{font-size:13px;font-weight:600;color:#6e2a57;} .ds-field input{min-height:42px;padding:9px 12px;border:1px solid #e2cbd8;border-radius:10px;background:#fff;font:16px Figtree,system-ui,sans-serif;color:#3a0f2c;caret-color:#e0186e;transition:border-color .15s,box-shadow .15s;} .ds-field input::placeholder{color:#a7859a;} .ds-field input:focus{outline:none;border-color:#ff3d8b;box-shadow:0 0 0 3px rgb(255 61 139 / .18);}"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "description": "Plum rail; active item is pink with plum text.",
+      "html": "<nav class=\"ds-rail\"><a href=\"#\" aria-current=\"page\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg><span>Agenda</span></a><a href=\"#\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8.5\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/></svg><span>Pacientes</span></a><a href=\"#\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7.5h15.5v12H4a1.5 1.5 0 0 1-1.5-1.5V6A2 2 0 0 1 4.5 4h12v3.5\"/><circle cx=\"16\" cy=\"13.5\" r=\"1.2\"/></svg><span>Mes</span></a></nav>",
+      "css": ".ds-i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}.ds-rail{display:flex;flex-direction:column;gap:2px;width:232px;padding:14px;background:#4a1438;border-radius:16px;font-family:Figtree,system-ui,sans-serif;} .ds-rail a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#f4d6e6;text-decoration:none;font-weight:500;transition:background .15s,color .15s;} .ds-rail a:hover{background:rgb(255 255 255 / .07);color:#fff;} .ds-rail a[aria-current=\"page\"]{background:#ff3d8b;color:#4a1438;font-weight:700;} .ds-rail a:focus-visible{outline:2px solid #ff3d8b;outline-offset:2px;}"
+    },
+    {
+      "name": "Agenda Event Blocks",
+      "kind": "custom",
+      "refersTo": "event-sion",
+      "description": "Sessions inked by place: solid pink, solid plum, pink halftone.",
+      "html": "<div class=\"ds-evs\"><button class=\"ds-ev ds-ev-sion\"><b>Valentina R.</b><span>09:00 · Sala Niños</span></button><button class=\"ds-ev ds-ev-bethel\"><b>Tomás G.</b><span>11:00 · Colegio</span></button><button class=\"ds-ev ds-ev-part\"><b>Camila S.</b><span>17:00 · Consulta</span></button></div>",
+      "css": ".ds-evs{display:grid;grid-template-columns:repeat(3,160px);gap:8px;font-family:Figtree,system-ui,sans-serif;} .ds-ev{display:flex;flex-direction:column;gap:1px;text-align:left;border:0;border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.25;min-height:56px;cursor:pointer;transition:transform .15s cubic-bezier(.16,1,.3,1),box-shadow .15s;} .ds-ev b{font-size:13px;font-weight:700;} .ds-ev:hover{transform:translateY(-1px);box-shadow:0 1px 2px rgb(74 20 56 / .06),0 6px 18px -6px rgb(74 20 56 / .18);} .ds-ev:focus-visible{outline:2px solid #ff3d8b;outline-offset:2px;} .ds-ev-sion{background:#ff3d8b;color:#4a1438;} .ds-ev-bethel{background:#4a1438;color:#fff;} .ds-ev-part{background:#ffe3ef radial-gradient(circle, #ff3d8b 1.15px, transparent 1.45px);background-size:5px 5px;color:#4a1438;box-shadow:inset 0 0 0 1.5px #ff3d8b;} .ds-ev-part b{background:rgb(255 255 255 / .85);border-radius:4px;padding:0 3px;margin-left:-3px;align-self:flex-start;}"
+    },
+    {
+      "name": "Overprint Bar",
+      "kind": "custom",
+      "description": "Signature: paid (pink, multiply) prints over owed (plum dots) with 1.5px misregistration.",
+      "html": "<div class=\"ds-op\" role=\"img\" aria-label=\"Pagado $60.000 de $100.000\"><span class=\"ds-owed\"></span><span class=\"ds-paid\"></span></div>",
+      "css": ".ds-op{position:relative;height:22px;width:280px;border-radius:3px;isolation:isolate;} .ds-owed{position:absolute;inset:0;border-radius:3px;background:#f3e7ee radial-gradient(circle, #4a1438 1.15px, transparent 1.45px);background-size:4px 4px;} .ds-paid{position:absolute;top:1.5px;left:1.5px;bottom:-1.5px;width:calc(60% - 1.5px);border-radius:3px;background:#ff3d8b;mix-blend-mode:multiply;transform-origin:left;animation:ds-ink .7s cubic-bezier(.16,1,.3,1) both;} @keyframes ds-ink{from{transform:scaleX(.001);}}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "description": "Plum pill confirmation; owed red for errors.",
+      "html": "<div class=\"ds-toast\">Sesión guardada</div>",
+      "css": ".ds-toast{display:inline-block;background:#4a1438;color:#fff;padding:11px 18px;border-radius:999px;font:500 14px Figtree,system-ui,sans-serif;box-shadow:0 2px 6px rgb(74 20 56 / .08),0 24px 48px -16px rgb(74 20 56 / .35);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Two-Ink Practice Ledger",
+    "overview": "The practice is printed as a risograph on white paper with two inks: a fluorescent pink and a deep plum. Every session, note, patient and payment is inked in the colour of the place it belongs to, so the week grid shows at a glance which hour belongs to Rehabilita-Sion, Bethelhouse or Particular. The world refuses the grey SaaS calendar with a single pink accent: neutrals are plum-tinted, structure is drawn with hairline pink-plum rules, and the inks carry meaning rather than decoration.\n\nDensity is calm-operational: a 15px body, tabular figures everywhere numbers are compared, 1px rules instead of boxes stacked on boxes. Print material shows up in three places only: pink halftone dots (5px grid), multiply blending where inks overlap, and the 1.5px misregistration of the monthly overprint bar.\n\n**Brand asset.** The user's own logo, `icons/icon.svg` (a crayon-textured yellow sun with a pink psi), is the brand mark. It sits in a circle with a 2px pink ring in the rail and on the login card. It is used as supplied: never recoloured, redrawn or cropped. Its yellow belongs to the logo only.",
+    "keyCharacteristics": [
+      "White paper, pink and plum inks; plum-tinted neutrals, no greys.",
+      "Place is ink: solid pink, solid plum, pink halftone.",
+      "Pill-shaped controls, 16px containers, hairline rules.",
+      "Bricolage Grotesque for headings and big numerals, Figtree for everything else.",
+      "Signature: paid prints over owed with multiply and a 1.5px offset."
+    ],
+    "rules": [
+      {
+        "name": "The Place-Is-Ink Rule",
+        "body": "Each place has exactly one ink treatment, repeated on every surface (event block, month chip, swatch, avatar, tag, place tab, agenda bar): Rehabilita-Sion is solid pink with plum text; Bethelhouse is solid plum with white text; Particular is pink-100 with pink halftone dots and a 1 to 1.5px inset pink rule, plum text. Bold text sitting on dots gets a white backing.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Inks Rule",
+        "body": "Chrome uses only pink and plum on paper. Green, amber and red appear only as status. The logo's yellow never leaves the logo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plum-On-Pink Rule",
+        "body": "Text on pink is plum (4.7:1), never white. Pink is never body text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Times, counts and CLP amounts always use tabular numerals and right-align in tables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Display-For-Names-And-Numbers Rule",
+        "body": "Bricolage is for titles, guide words and big date numerals only; labels, buttons and tables stay in Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-Not-Shadow Rule",
+        "body": "Panels, tables, the week and month grids and note cards are 1px rule borders on white. A shadow means the thing is floating.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Overprint Rule",
+        "body": "Where inks overlap they multiply. In Mes, the pink paid bar prints over the dotted plum owed bar with `mix-blend-mode: multiply`, offset 1.5px right and down, and inks in from the left (0.7s). This misregistered overprint is reserved for paid-versus-owed.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** ink every session, note, patient avatar and filter in its place treatment, identically across views.",
+      "**Do** keep text on pink plum, and use pink-deep for the rare pink text on white.",
+      "**Do** use tabular figures and right alignment for every time, count and amount.",
+      "**Do** separate content with 1px rule borders on white; keep shadows for floating layers.",
+      "**Do** keep pressable controls pill-shaped and at least 40px tall (44px on phone).",
+      "**Do** use the user's logo `icons/icon.svg` as supplied, ringed in 2px pink."
+    ],
+    "donts": [
+      "**Don't** introduce grey neutrals; every neutral is plum-tinted.",
+      "**Don't** give a place a new hue or a second treatment; three places, three ink treatments.",
+      "**Don't** use green, amber or red outside status, balance and error meaning.",
+      "**Don't** use the misregistered overprint for anything but paid-versus-owed.",
+      "**Don't** pull the logo's yellow into the interface or recolour the logo.",
+      "**Don't** set labels, buttons or table text in Bricolage."
+    ]
+  }
+}

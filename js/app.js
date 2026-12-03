@@ -116,19 +116,53 @@ function loginScreen(msg = '') {
   });
 }
 
-async function start() {
+// Enlaces de los correos de Supabase (invitación o recuperación) vuelven con #access_token=…&type=…
+const authHash = new URLSearchParams(location.hash.startsWith('#access_token') || location.hash.startsWith('#error') ? location.hash.slice(1) : '');
+const authType = authHash.get('type');
+const authError = authHash.get('error_description');
+
+function passwordScreen(kind) {
+  app.removeAttribute('aria-busy');
+  app.innerHTML = html`<div class="login">
+    <form class="login-card" id="f-pass">
+      <img class="brand-mark" src="icons/icon.svg" alt="" style="width:64px;height:64px">
+      <h1>${kind === 'invite' ? 'Bienvenida' : 'Nueva contraseña'}</h1>
+      <p>${kind === 'invite' ? 'Crea tu contraseña para entrar a tu consulta desde cualquier dispositivo.' : 'Escribe tu nueva contraseña.'} ${user?.email ? html`<br><strong>${user.email}</strong>` : ''}</p>
+      <label class="field"><span>Contraseña</span><input type="password" name="p1" autocomplete="new-password" minlength="8" required></label>
+      <label class="field"><span>Repite la contraseña</span><input type="password" name="p2" autocomplete="new-password" minlength="8" required></label>
+      <div class="err-text" role="alert"></div>
+      <button class="btn btn-primary" type="submit">Guardar y entrar</button>
+    </form>
+  </div>`.s;
+  const f = app.querySelector('form');
+  const err = f.querySelector('.err-text');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (f.p1.value.length < 8) { err.textContent = 'Usa al menos 8 caracteres.'; return; }
+    if (f.p1.value !== f.p2.value) { err.textContent = 'Las contraseñas no coinciden.'; return; }
+    const btn = f.querySelector('[type=submit]');
+    btn.disabled = true; btn.textContent = 'Guardando…';
+    try {
+      await store.updatePassword(f.p1.value);
+      history.replaceState(null, '', location.pathname + '#/agenda');
+      toast('Contraseña guardada');
+      await start(true);
+    } catch (ex) { err.textContent = ex.message || 'No se pudo guardar.'; btn.disabled = false; btn.textContent = 'Guardar y entrar'; }
+  });
+}
+
+async function start(skipAuthLink = false) {
   try {
     if (store.MODE === 'cloud') {
       await store.initCloud();
-      // Enlace de recuperación de contraseña: Supabase vuelve con type=recovery.
-      store.onAuth(async (ev) => {
-        if (ev === 'PASSWORD_RECOVERY') {
-          const pw = prompt('Escribe tu nueva contraseña (mínimo 8 caracteres):');
-          if (pw && pw.length >= 8) { try { await store.updatePassword(pw); toast('Contraseña actualizada'); } catch (e) { errorToast(e); } }
-        }
-      });
       user = await store.currentUser();
+      if (!skipAuthLink && authError) {
+        history.replaceState(null, '', location.pathname + '#/agenda');
+        return loginScreen(/expired|invalid/i.test(authError) ? 'El enlace del correo venció o ya se usó. Pide uno nuevo con “Olvidé mi contraseña”.' : authError);
+      }
       if (!user) return loginScreen();
+      if (!skipAuthLink && (authType === 'invite' || authType === 'recovery')) return passwordScreen(authType);
+      if (!/^#\//.test(location.hash)) history.replaceState(null, '', location.pathname + '#/agenda');
     }
     await store.load();
     shell();
