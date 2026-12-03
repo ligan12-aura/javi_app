@@ -1,0 +1,99 @@
+// Ajustes: cuenta, reglas de cobro, respaldo e importación.
+import * as store from '../store.js';
+import { html, chk, today } from '../util.js';
+import { icon, toast, errorToast, confirmDialog } from '../ui.js';
+
+export function render(root, q, nav, user) {
+  const cfg = store.config();
+  const counts = { p: store.all('patient').length, s: store.all('session').length, n: store.all('note').length, pay: store.all('payment').length };
+
+  root.innerHTML = html`<div class="page">
+    <div class="page-head"><h1>Ajustes</h1></div>
+    <div class="settings">
+      <section class="panel">
+        <div class="panel-head"><h2>Cuenta y datos</h2></div>
+        <div class="panel-body">
+          ${store.MODE === 'cloud' ? html`
+            <p>Conectada como <strong>${user?.email || ''}</strong>. Tus datos se guardan en la nube y se sincronizan entre celular, tablet y computador.</p>
+            <div class="row-actions">
+              <button class="btn" data-act="password">Cambiar contraseña</button>
+              <button class="btn" data-act="logout">${icon('logout')} Cerrar sesión</button>
+            </div>` : html`
+            <div class="notice">${icon('info')}<div><strong>Modo local.</strong> Los datos se guardan solo en este navegador y no se sincronizan.
+              Para usar la misma información en el celular y el computador, conecta Supabase (instrucciones en el archivo README del repositorio).</div></div>`}
+          <p class="tnum">${counts.p} pacientes · ${counts.s} sesiones · ${counts.n} registros · ${counts.pay} pagos</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Reglas de conteo y cobro</h2></div>
+        <div class="panel-body">
+          <label class="check"><input type="checkbox" data-cfg="pasadasRealizadas"${chk(cfg.pasadasRealizadas)}>
+            Contar como realizadas las sesiones pasadas que no marqué</label>
+          <label class="check"><input type="checkbox" data-cfg="cobrarAusencias"${chk(cfg.cobrarAusencias)}>
+            Cobrar las sesiones en que el paciente no asistió</label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Respaldo e importación</h2></div>
+        <div class="panel-body">
+          <p>Descarga una copia de todo (pacientes, sesiones, registros y pagos) en un archivo. Guárdalo en un lugar privado: contiene información clínica.</p>
+          <p>También puedes importar un respaldo o un archivo de horario, como el de Rehabilita-Sion de diciembre. Los registros con el mismo identificador se actualizan; el resto se agrega.</p>
+          <div class="row-actions">
+            <button class="btn btn-plum" data-act="export">${icon('download')} Descargar respaldo</button>
+            <label class="btn">${icon('upload')} Importar archivo<input type="file" accept=".json,application/json" data-import hidden></label>
+            ${store.MODE === 'local' && counts.p + counts.s ? html`<button class="btn btn-danger" data-act="wipe">${icon('trash')} Borrar datos de este navegador</button>` : ''}
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Instalar en el celular</h2></div>
+        <div class="panel-body">
+          <p><strong>iPhone / iPad:</strong> abre la página en Safari, toca Compartir y luego “Agregar a inicio”.</p>
+          <p><strong>Android:</strong> en Chrome, abre el menú ⋮ y elige “Instalar aplicación”.</p>
+        </div>
+      </section>
+    </div>
+  </div>`.s;
+
+  root.querySelectorAll('[data-cfg]').forEach((c) => c.addEventListener('change', async () => {
+    try { await store.saveConfig({ [c.dataset.cfg]: c.checked }); toast('Ajuste guardado'); } catch (e) { errorToast(e); }
+  }));
+  root.querySelector('[data-act=export]').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(store.exportAll(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `respaldo-consulta-${today()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  root.querySelector('[data-import]').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const json = JSON.parse(await file.text());
+      const n = (json.patient?.length || 0) + (json.session?.length || 0) + (json.note?.length || 0) + (json.payment?.length || 0);
+      const ok = await confirmDialog({ title: `¿Importar ${file.name}?`, text: `Contiene ${json.patient?.length || 0} pacientes y ${json.session?.length || 0} sesiones (${n} elementos en total).`,
+        options: [{ label: 'Importar', value: true, cls: 'btn-primary' }] });
+      if (!ok) return;
+      const done = await store.importAll(json);
+      toast(`${done} elementos importados`);
+      render(root, q, nav, user);
+    } catch (err) {
+      errorToast(err instanceof SyntaxError ? new Error('el archivo no es un JSON válido') : err);
+    } finally { e.target.value = ''; }
+  });
+  root.querySelector('[data-act=wipe]')?.addEventListener('click', async () => {
+    if (!(await confirmDialog({ title: '¿Borrar todos los datos de este navegador?', text: 'Descarga un respaldo antes si lo necesitas. No se puede deshacer.', options: [{ label: 'Borrar todo', value: true, cls: 'btn-danger' }] }))) return;
+    await store.wipeLocal(); toast('Datos borrados'); render(root, q, nav, user);
+  });
+  root.querySelector('[data-act=logout]')?.addEventListener('click', async () => { await store.signOut(); location.reload(); });
+  root.querySelector('[data-act=password]')?.addEventListener('click', async () => {
+    const pw = prompt('Nueva contraseña (mínimo 8 caracteres):');
+    if (!pw) return;
+    if (pw.length < 8) { toast('La contraseña debe tener al menos 8 caracteres.', 'err'); return; }
+    try { await store.updatePassword(pw); toast('Contraseña actualizada'); } catch (e) { errorToast(e); }
+  });
+}

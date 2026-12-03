@@ -1,0 +1,10 @@
+# Datos reales de pacientes: nunca al repositorio
+datos/
+*.pdf
+respaldo-*.json
+# Impeccable runtime
+.impeccable/hook.cache.json
+.impeccable/questions/
+.claude/settings.local.json
+# Revisor automático: estado, respaldos e informes locales
+.claude/revisor/
