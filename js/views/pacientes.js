@@ -43,10 +43,10 @@ export function renderList(root, q, nav) {
         <thead><tr><th>Paciente</th><th>Lugar</th><th>Cobro</th><th class="num">Sesiones ${monthLabel(mk).split(' ')[0]}</th><th>Próxima sesión</th><th>Contacto</th></tr></thead>
         <tbody>${list.map((p) => {
           const n = next.get(p.id);
-          return html`<tr data-href="#/paciente/${p.id}">
+          return html`<tr data-href="#/paciente/${p.id}" tabindex="0">
             <td><span class="name">${p.name}</span>${p.active === false ? html` <span class="status st-cancelada">Alta</span>` : ''}${p.birthdate ? html`<div class="muted small">${age(p.birthdate)}</div>` : ''}</td>
             <td>${placeTag(p.place)}</td>
-            <td class="small">${BILLING[p.billing] || '—'}<div class="muted tnum">${p.rate ? money(p.rate) : 'Sin valor'}</div></td>
+            <td class="small">${p.place === 'sion' ? html`Paga el centro<div class="muted">Mensual</div>` : html`${BILLING[p.billing] || '—'}<div class="muted tnum">${p.rate ? money(p.rate) : 'Sin valor'}</div>`}</td>
             <td class="num">${sessMonth.get(p.id) || 0}</td>
             <td class="small">${n ? `${fmtDate(n.date, { weekday: true })} · ${n.start}` : html`<span class="muted">—</span>`}</td>
             <td class="small muted">${p.phone || p.guardian_phone || '—'}</td>
@@ -99,7 +99,7 @@ export function renderPatient(root, q, nav, id) {
       <div style="flex:1;min-width:200px">
         <h1>${p.name}</h1>
         <div class="p-meta">${placeTag(p.place)}
-          <span>${BILLING[p.billing] || ''}${p.rate ? ' · ' + money(p.rate) : ''}</span>
+          <span>${p.place === 'sion' ? 'Paga el centro (mensual)' : html`${BILLING[p.billing] || ''}${p.rate ? ' · ' + money(p.rate) : ''}`}</span>
           ${p.birthdate ? html`<span>${age(p.birthdate)}</span>` : ''}
           <span class="tnum">${done} ${done === 1 ? "sesión realizada" : "sesiones realizadas"}</span>
           ${p.active === false ? html`<span class="status st-cancelada">Dado de alta</span>` : ''}
@@ -179,6 +179,7 @@ function fichaForm(p) {
         <div class="place-pick">${PLACE_IDS.map((id) => html`<label><input type="radio" name="place" value="${id}"${chk(p.place === id)}><span class="swatch ${PLACES[id].cls}"></span>${PLACES[id].short}</label>`)}</div></div>
       <label class="field"><span>Modalidad de cobro</span><select name="billing">${Object.entries(BILLING).map(([k, l]) => html`<option value="${k}"${sel(k, p.billing)}>${l}</option>`)}</select></label>
       <label class="field"><span>Valor (CLP)</span><input name="rate" type="number" inputmode="numeric" min="0" step="500" value="${p.rate || ''}"></label>
+      <p class="hint span-all">En Rehabilita-Sion paga el centro una vez al mes por todos sus pacientes (se configura en Ajustes). La modalidad y el valor de arriba solo se usan si este paciente tiene sesiones en otro lugar.</p>
       <label class="field"><span>Estado</span><select name="active"><option value="1"${sel(true, p.active !== false)}>En atención</option><option value="0"${sel(true, p.active === false)}>Dado de alta</option></select></label>
       ${f('start_date', 'Inicio de atención', { type: 'date' })}
       ${f('derivation', 'Derivado por')}
@@ -204,7 +205,7 @@ function sessionsTab(sessions) {
   const list = [...sessions].reverse();
   return html`<div class="table-wrap"><table class="t">
     <thead><tr><th>Fecha</th><th>Hora</th><th>Lugar</th><th class="hide-sm">Sala</th><th>Estado</th></tr></thead>
-    <tbody>${list.map((s) => html`<tr data-session="${s.id}" data-href="1">
+    <tbody>${list.map((s) => html`<tr data-session="${s.id}" data-href="1" tabindex="0">
       <td>${fmtDate(s.date, { weekday: true, year: true })}</td><td class="tnum">${s.start}–${s.end}</td>
       <td>${placeTag(s.place)}</td><td class="hide-sm muted small">${s.room || ''}</td><td>${statusTag(effectiveStatus(s))}</td></tr>`)}</tbody>
   </table></div>`;
@@ -223,7 +224,7 @@ function paymentsTab(payments) {
   const total = payments.reduce((a, x) => a + (Number(x.amount) || 0), 0);
   return html`<div class="table-wrap"><table class="t">
     <thead><tr><th>Fecha</th><th>Mes</th><th>Medio</th><th class="num">Monto</th></tr></thead>
-    <tbody>${payments.map((x) => html`<tr data-payment="${x.id}" data-href="1">
+    <tbody>${payments.map((x) => html`<tr data-payment="${x.id}" data-href="1" tabindex="0">
       <td>${fmtDateNum(x.date)}</td><td>${monthLabel(x.month)}</td><td class="small">${METHODS[x.method] || x.method}${x.note ? html`<div class="muted">${x.note}</div>` : ''}</td><td class="num">${money(x.amount)}</td></tr>`)}</tbody>
     <tfoot><tr><td colspan="3">Total pagado</td><td class="num">${money(total)}</td></tr></tfoot>
   </table></div>`;

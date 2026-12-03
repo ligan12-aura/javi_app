@@ -83,6 +83,13 @@ store.onChange(() => {
 document.addEventListener('close', (e) => { if (e.target.matches?.('dialog')) setTimeout(route, 0); }, true);
 // Cada minuto: mover la línea de "ahora" y el estado de las sesiones que terminan.
 setInterval(() => { if (!document.hidden && parseHash().route === 'agenda') route(); }, 60_000);
+// Un formulario de la pantalla (p. ej. la ficha) con cambios sin guardar no se pisa al recargar datos.
+document.addEventListener('input', (e) => { const f = e.target.closest?.('#view form'); if (f) f.dataset.dirty = '1'; });
+function busyEditing() { return !!document.querySelector('#view form[data-dirty]'); }
+// Filas de tabla que abren algo (tr[data-href]): también con teclado.
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('tr[data-href]')) { e.preventDefault(); e.target.click(); }
+});
 
 /* ---------- Inicio de sesión ---------- */
 function loginScreen(msg = '') {
@@ -170,7 +177,7 @@ async function start(skipAuthLink = false) {
     lastRoute = location.hash.split('?')[0];
     // Al volver a la app (otro dispositivo pudo cambiar datos), recargar.
     if (store.MODE === 'cloud') {
-      document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) store.load().catch(() => {}); });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]') && !busyEditing()) store.load().catch(() => {}); });
     }
   } catch (e) {
     console.error(e);

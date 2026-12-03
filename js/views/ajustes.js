@@ -1,6 +1,6 @@
 // Ajustes: cuenta, reglas de cobro, respaldo e importación.
 import * as store from '../store.js';
-import { html, chk, today } from '../util.js';
+import { html, chk, sel, today, money } from '../util.js';
 import { icon, toast, errorToast, confirmDialog } from '../ui.js';
 
 export function render(root, q, nav, user) {
@@ -36,6 +36,21 @@ export function render(root, q, nav, user) {
       </section>
 
       <section class="panel">
+        <div class="panel-head"><h2>Rehabilita-Sion</h2></div>
+        <form class="panel-body" data-sion>
+          <p class="hint">El centro paga una vez al mes por todos tus pacientes de Rehabilita-Sion. En Control mensual aparece como una sola fila.</p>
+          <label class="field"><span>¿Cómo calcula el centro el pago?</span>
+            <select name="sionModo">
+              <option value="sesion"${sel('sesion', cfg.sionModo)}>Por cada sesión realizada en el mes</option>
+              <option value="mensual"${sel('mensual', cfg.sionModo)}>Monto fijo mensual</option>
+            </select></label>
+          <label class="field"><span data-sion-label>${cfg.sionModo === 'mensual' ? 'Monto mensual (CLP)' : 'Valor por sesión (CLP)'}</span>
+            <input name="sionValor" type="number" inputmode="numeric" min="0" step="500" value="${cfg.sionValor || ''}" placeholder="0"></label>
+          <div><button class="btn btn-primary" type="submit">Guardar</button></div>
+        </form>
+      </section>
+
+      <section class="panel">
         <div class="panel-head"><h2>Respaldo e importación</h2></div>
         <div class="panel-body">
           <p>Descarga una copia de todo (pacientes, sesiones, registros y pagos) en un archivo. Guárdalo en un lugar privado: contiene información clínica.</p>
@@ -58,6 +73,17 @@ export function render(root, q, nav, user) {
     </div>
   </div>`.s;
 
+  const sf = root.querySelector('[data-sion]');
+  sf.sionModo.addEventListener('change', () => {
+    sf.querySelector('[data-sion-label]').textContent = sf.sionModo.value === 'mensual' ? 'Monto mensual (CLP)' : 'Valor por sesión (CLP)';
+  });
+  sf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await store.saveConfig({ sionModo: sf.sionModo.value, sionValor: Number(sf.sionValor.value) || 0 });
+      toast(`Rehabilita-Sion: ${sf.sionModo.value === 'mensual' ? 'monto mensual' : 'por sesión'} ${money(sf.sionValor.value)}`);
+    } catch (err) { errorToast(err); }
+  });
   root.querySelectorAll('[data-cfg]').forEach((c) => c.addEventListener('change', async () => {
     try { await store.saveConfig({ [c.dataset.cfg]: c.checked }); toast('Ajuste guardado'); } catch (e) { errorToast(e); }
   }));

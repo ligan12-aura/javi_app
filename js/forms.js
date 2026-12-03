@@ -95,6 +95,7 @@ export function openSession({ id, date, start, place, patient_id } = {}) {
         if (e.target.name === 'start') {
           const dur = Math.max(15, toMin(f.end.value || '00:00') - toMin(e.target.dataset.prev || f.start.value));
           f.end.value = fromMin(toMin(f.start.value) + (dur || 60));
+          f.start.dataset.prev = f.start.value; // el próximo cambio parte de esta hora (sin re-enfocar)
         }
       });
       f.start.addEventListener('focus', () => { f.start.dataset.prev = f.start.value; });
@@ -230,8 +231,8 @@ export function openNote({ id, session_id, patient_id, place, date } = {}) {
       const f = d.querySelector('form');
       const fillSessions = () => {
         const list = sessionOpts(f.patient_id.value, f.place.value);
-        f.session_id.innerHTML = '<option value="">Sin sesión asociada</option>' + list.map((s) =>
-          `<option value="${s.id}"${s.id === v.session_id ? ' selected' : ''}>${fmtDate(s.date, { weekday: true })} · ${s.start}</option>`).join('');
+        f.session_id.innerHTML = html`<option value="">Sin sesión asociada</option>${list.map((s) =>
+          html`<option value="${s.id}"${sel(s.id, v.session_id)}>${fmtDate(s.date, { weekday: true })} · ${s.start}</option>`)}`.s;
       };
       fillSessions();
       f.addEventListener('change', (e) => {
@@ -268,13 +269,20 @@ export function openNote({ id, session_id, patient_id, place, date } = {}) {
 }
 
 /* ================= Pago ================= */
-export function openPayment({ id, patient_id, month, amount } = {}) {
+export function openPayment({ id, patient_id, month, amount, payer } = {}) {
   const p = id ? store.get('payment', id) : null;
-  const v = p || { patient_id: patient_id || '', month: month || monthKey(today()), date: today(), amount: amount > 0 ? amount : '', method: 'transferencia', note: '' };
+  const v = p || { payer: payer === 'sion' ? 'sion' : 'paciente', patient_id: patient_id || '', month: month || monthKey(today()), date: today(), amount: amount > 0 ? amount : '', method: 'transferencia', note: '' };
   sheet({
     title: p ? 'Pago' : 'Registrar pago',
     body: html`<form id="f-pay" class="grid-2" autocomplete="off">
-      <label class="field span-all"><span>Paciente</span><select name="patient_id" required>${patientOptions(v.patient_id)}</select></label>
+      <div class="field span-all"><span>¿Quién paga?</span>
+        <div class="seg" role="group" aria-label="Quién paga">
+          <button type="button" data-payer="paciente" aria-pressed="${v.payer !== 'sion'}">Paciente</button>
+          <button type="button" data-payer="sion" aria-pressed="${v.payer === 'sion'}">Centro Rehabilita-Sion</button>
+        </div>
+        <input type="hidden" name="payer" value="${v.payer === 'sion' ? 'sion' : 'paciente'}"></div>
+      <label class="field span-all pay-patient"${v.payer === 'sion' ? raw(' hidden') : ''}><span>Paciente</span><select name="patient_id"${v.payer === 'sion' ? '' : raw(' required')}>${patientOptions(v.patient_id)}</select></label>
+      <p class="hint span-all pay-center"${v.payer === 'sion' ? '' : raw(' hidden')}>Pago mensual del centro por todas las sesiones de sus pacientes.</p>
       <label class="field"><span>Mes que paga</span><input type="month" name="month" value="${v.month}" required></label>
       <label class="field"><span>Fecha de pago</span><input type="date" name="date" value="${v.date}" required></label>
       <label class="field"><span>Monto (CLP)</span><input type="number" name="amount" inputmode="numeric" min="1" step="1" value="${v.amount}" required></label>
@@ -286,12 +294,21 @@ export function openPayment({ id, patient_id, month, amount } = {}) {
     onMount(d, close) {
       const f = d.querySelector('form');
       f.patient_id.querySelector('option[value="__new"]')?.remove();
+      d.querySelectorAll('[data-payer]').forEach((b) => b.addEventListener('click', () => {
+        const isCenter = b.dataset.payer === 'sion';
+        d.querySelectorAll('[data-payer]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        f.payer.value = b.dataset.payer;
+        d.querySelector('.pay-patient').hidden = isCenter;
+        d.querySelector('.pay-center').hidden = !isCenter;
+        f.patient_id.required = !isCenter;
+      }));
       f.addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = d.querySelector('button[type=submit]');
         setBusy(btn, true);
         try {
           const data = formData(f);
+          if (data.payer === 'sion') data.patient_id = '';
           await store.save('payment', { ...(p || {}), ...data, amount: Number(data.amount) });
           toast(`Pago de ${money(data.amount)} registrado`);
           close();

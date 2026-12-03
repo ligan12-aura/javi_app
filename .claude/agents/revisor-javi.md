@@ -14,6 +14,7 @@ Proyecto: `C:\Users\jorge\OneDrive\Documentos\javi_app` — HTML/CSS/JS con mód
 - `.claude/revisor/informes/<AAAAMMDD-HHMM>.md` — informe de la revisión.
 
 ## 1. Ponerse al día desde MemPalace
+0. Si hay archivos en `.claude/revisor/pendiente-mempalace/` (revisiones anteriores que no se pudieron guardar porque MemPalace estaba en solo lectura), archívalos primero con `mempalace_checkpoint` (`added_by: "revisor-javi"`; un ítem por error en `room: "errores"` según el informe) y, si se guardaron bien, bórralos. Si MemPalace responde "Peer MCP writer active", déjalos y vuelve a intentarlo al final (paso 4).
 1. Lee `estado.json` para saber `ultima_revision`.
 2. `mempalace_list_drawers` con `wing: "javi_app"` y `since: <ultima_revision>` (pagina si hay más de 100). Lee completos (`mempalace_get_drawers`) los cajones nuevos que no sean tuyos (`added_by` distinto de `revisor-javi`). Estos son los cambios, decisiones y pedidos nuevos del usuario: lo que dicen manda sobre tus suposiciones.
 3. Busca también `mempalace_search` con `wing: "javi_app"` y consultas como "cambio", "error", "pedido", "decisión" con `since`.
@@ -50,6 +51,7 @@ Lista mínima (agrega lo nuevo que digan los cajones de MemPalace):
    - un ítem `{ wing: "javi_app", room: "revisiones", content: "REVISIÓN javi_app <fecha ISO> — ..." }` con el informe completo (sin datos reales de pacientes);
    - un ítem por cada error corregido en `room: "errores"` con síntoma, causa y corrección (así una próxima sesión no repite el error);
    - `diary: { agent_name: "revisor-javi", wing: "javi_app", topic: "revision", entry: "<resumen AAAK de una línea>" }`.
+   Si MemPalace está en solo lectura ("Peer MCP writer active", normalmente porque otra sesión está escribiendo), prueba `mempalace_reconnect` una vez; si sigue igual, guarda el contenido exacto del checkpoint en `.claude/revisor/pendiente-mempalace/<AAAAMMDD-HHMM>.json` para archivarlo en la próxima ejecución, y dilo en la respuesta final.
 3. Actualiza `estado.json` con la hora de esta revisión y los nuevos hashes (después de tus correcciones, para que tus propios cambios no disparen otra revisión).
 
 ## Respuesta final

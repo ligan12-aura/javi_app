@@ -73,7 +73,7 @@ export async function load() {
 export function all(kind) { return [...state[kind].values()]; }
 export function get(kind, id) { return state[kind].get(id) || null; }
 export function config() {
-  return { cobrarAusencias: false, pasadasRealizadas: true, ...(state.config.get('config') || {}) };
+  return { cobrarAusencias: false, pasadasRealizadas: true, sionModo: 'sesion', sionValor: 0, ...(state.config.get('config') || {}) };
 }
 
 /* ---------- Escritura ---------- */

@@ -50,6 +50,12 @@ export function errorToast(e) {
   toast(/fetch|network/i.test(m) ? 'Sin conexión. No se guardó; inténtalo de nuevo.' : `No se pudo guardar: ${m}`, 'err');
 }
 
+// ¿El clic cayó en el fondo (::backdrop) y no dentro del cuadro? El relleno del <dialog> también tiene e.target === dialog.
+function outside(e, d) {
+  const r = d.getBoundingClientRect();
+  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+}
+
 /* ---------- Hoja lateral (formulario) ---------- */
 // sheet({ title, body, foot, onMount }) → devuelve { el, close }. body/foot son html`...`.
 export function sheet({ title, body, foot, onMount, onClose }) {
@@ -67,7 +73,7 @@ export function sheet({ title, body, foot, onMount, onClose }) {
   const close = () => { d.close(); };
   d.addEventListener('close', () => { d.remove(); onClose?.(); });
   d.addEventListener('click', (e) => {
-    if (e.target === d) close(); // clic en el fondo
+    if (e.target === d && outside(e, d)) close(); // clic en el fondo
     if (e.target.closest('[data-close]')) close();
   });
   d.showModal();
@@ -91,7 +97,7 @@ export function confirmDialog({ title, text = '', options }) {
     let result = null;
     d.addEventListener('click', (e) => {
       const b = e.target.closest('button');
-      if (e.target === d) { d.close(); return; }
+      if (e.target === d) { if (outside(e, d)) d.close(); return; } // el relleno del cuadro no cancela
       if (!b) return;
       if (b.dataset.i != null) result = opts[Number(b.dataset.i)].value;
       d.close();

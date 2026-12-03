@@ -13,6 +13,8 @@ export const STATUSES = {
   ausente: 'No asistió',
 };
 export const BILLING = { sesion: 'Por sesión', mensual: 'Mensualidad' };
+export const BILLING_LABEL = { ...BILLING, centro: 'Paga el centro' };
+export const CENTER_NAME = 'Centro Rehabilita-Sion';
 export const METHODS = { transferencia: 'Transferencia', efectivo: 'Efectivo', otro: 'Otro' };
 
 export const DAYS_SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
