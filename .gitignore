@@ -9,3 +9,4 @@ respaldo-*.json
 # Revisor automático: estado, respaldos e informes locales
 .claude/revisor/
 .claude/revisor/
+supabase/.temp/
