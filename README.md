@@ -17,7 +17,11 @@ Página: https://ligan12-aura.github.io/javi_app/
 
 El repositorio es público pero **no contiene datos de pacientes**. Los datos viven en Supabase o en el navegador. La carpeta `datos/` y los PDF están excluidos en `.gitignore`.
 
-## Conectar Supabase (una sola vez, ~10 minutos)
+## Supabase
+
+**Ya conectado** (03-12-2026) al proyecto *Consulta Ps Javi* (`cvmrjxgvmhejziuzxpcm`, São Paulo): tabla `items` con RLS, registro público desactivado, Site URL apuntando a GitHub Pages. La psicóloga recibió una invitación por correo para crear su contraseña. Para agregar o reinvitar usuarios: Supabase → Authentication → Users.
+
+Pasos de referencia si hubiera que montarlo de nuevo en otro proyecto:
 
 1. Crea una cuenta gratis en https://supabase.com y un proyecto nuevo (región: São Paulo). Guarda la contraseña de la base de datos en un lugar seguro.
 2. En el proyecto, abre **SQL Editor → New query**, pega todo el contenido de [`supabase/schema.sql`](supabase/schema.sql) y presiona **Run**. Crea la tabla y las reglas de seguridad (cada usuaria solo ve sus propios datos).
