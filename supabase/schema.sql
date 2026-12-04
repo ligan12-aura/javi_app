@@ -2,6 +2,7 @@
 -- Pégalo completo en Supabase → SQL Editor → New query → Run.
 -- Una sola tabla guarda pacientes, sesiones, registros, pagos y ajustes (columna "kind").
 -- RLS: cada usuario solo puede ver y modificar sus propias filas.
+-- Delegados (admin): una cuenta en "delegates" trabaja sobre los datos de otra (acts_for).
 
 create table if not exists public.items (
   id          text primary key,
@@ -15,15 +16,34 @@ create index if not exists items_owner_kind_idx on public.items (owner, kind);
 
 alter table public.items enable row level security;
 
+-- Cuentas admin que ven y editan los datos de otra cuenta.
+create table if not exists public.delegates (
+  user_id  uuid primary key references auth.users (id) on delete cascade,
+  acts_for uuid not null references auth.users (id) on delete cascade
+);
+alter table public.delegates enable row level security;
+revoke all on public.delegates from anon, authenticated;
+
+create or replace function public.data_owner() returns uuid
+language sql stable security definer set search_path = public as $$
+  select coalesce((select acts_for from public.delegates where user_id = auth.uid()), auth.uid());
+$$;
+revoke all on function public.data_owner() from public, anon;
+grant execute on function public.data_owner() to authenticated;
+
+alter table public.items alter column owner set default public.data_owner();
+
 drop policy if exists "items: leer propias" on public.items;
 drop policy if exists "items: crear propias" on public.items;
 drop policy if exists "items: editar propias" on public.items;
 drop policy if exists "items: borrar propias" on public.items;
+create policy "items: leer propias"   on public.items for select to authenticated using (owner = public.data_owner());
+create policy "items: crear propias"  on public.items for insert to authenticated with check (owner = public.data_owner());
+create policy "items: editar propias" on public.items for update to authenticated using (owner = public.data_owner()) with check (owner = public.data_owner());
+create policy "items: borrar propias" on public.items for delete to authenticated using (owner = public.data_owner());
 
-create policy "items: leer propias"   on public.items for select to authenticated using (owner = auth.uid());
-create policy "items: crear propias"  on public.items for insert to authenticated with check (owner = auth.uid());
-create policy "items: editar propias" on public.items for update to authenticated using (owner = auth.uid()) with check (owner = auth.uid());
-create policy "items: borrar propias" on public.items for delete to authenticated using (owner = auth.uid());
+-- Para agregar un admin (con los id de auth.users):
+-- insert into public.delegates (user_id, acts_for) values ('<id-admin>', '<id-psicologa>');
 
 -- Nadie sin sesión puede leer nada.
 revoke all on public.items from anon;
