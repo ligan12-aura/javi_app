@@ -110,6 +110,25 @@ export async function removeMany(kind, ids) {
 }
 export async function remove(kind, id) { return removeMany(kind, [id]); }
 
+/* ---------- Calendario suscrito (iCloud / iPhone) ---------- */
+// Un enlace secreto por cuenta; la función "ical" de Supabase entrega la agenda en formato .ics.
+export function feedUrl(token) { return `${SUPABASE_URL}/functions/v1/ical?t=${token}`; }
+export async function getFeed() {
+  if (MODE !== 'cloud') return null;
+  const { data, error } = await sb.from('calendar_feeds').select('token').order('created_at', { ascending: false }).limit(1);
+  if (error) throw error;
+  return data[0]?.token || null;
+}
+export async function createFeed() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const token = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const { error: e1 } = await sb.from('calendar_feeds').delete().neq('token', '');
+  if (e1) throw e1;
+  const { error } = await sb.from('calendar_feeds').insert({ token });
+  if (error) throw error;
+  return token;
+}
+
 /* ---------- Respaldo ---------- */
 export function exportAll() {
   const out = { app: 'javi_app', version: 1, exported_at: new Date().toISOString() };

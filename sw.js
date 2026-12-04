@@ -1,6 +1,6 @@
 // Service worker: guarda la app para abrirla rápido y sin conexión.
 // Los datos (Supabase) nunca se guardan aquí. Sube VERSION al publicar cambios.
-const VERSION = 'consulta-v4';
+const VERSION = 'consulta-v5';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/app.js', 'js/config.js', 'js/store.js', 'js/util.js', 'js/ui.js', 'js/calc.js', 'js/forms.js',

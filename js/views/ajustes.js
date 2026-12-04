@@ -36,6 +36,14 @@ export function render(root, q, nav, user) {
       </section>
 
       <section class="panel">
+        <div class="panel-head"><h2>Calendario del iPhone (iCloud)</h2></div>
+        <div class="panel-body" data-feed>
+          <p class="hint">Las sesiones que agregues o cambies aquí aparecen solas en el Calendario de iCloud (iPhone, iPad y Mac). Es en un solo sentido: lo que se edite en el iPhone no vuelve a esta página. El calendario se actualiza cada 5 a 15 minutos.</p>
+          <div data-feed-box><p class="hint">Cargando…</p></div>
+        </div>
+      </section>
+
+      <section class="panel">
         <div class="panel-head"><h2>Rehabilita-Sion</h2></div>
         <form class="panel-body" data-sion>
           <p class="hint">El centro paga una vez al mes por todos tus pacientes de Rehabilita-Sion. En Control mensual aparece como una sola fila.</p>
@@ -73,6 +81,7 @@ export function render(root, q, nav, user) {
     </div>
   </div>`.s;
 
+  renderFeed(root.querySelector('[data-feed-box]'));
   const sf = root.querySelector('[data-sion]');
   sf.sionModo.addEventListener('change', () => {
     sf.querySelector('[data-sion-label]').textContent = sf.sionModo.value === 'mensual' ? 'Monto mensual (CLP)' : 'Valor por sesión (CLP)';
@@ -121,5 +130,41 @@ export function render(root, q, nav, user) {
     if (!pw) return;
     if (pw.length < 8) { toast('La contraseña debe tener al menos 8 caracteres.', 'err'); return; }
     try { await store.updatePassword(pw); toast('Contraseña actualizada'); } catch (e) { errorToast(e); }
+  });
+}
+
+/* ---------- Calendario suscrito ---------- */
+async function renderFeed(box) {
+  if (!box) return;
+  if (store.MODE !== 'cloud') { box.innerHTML = html`<p class="hint">Disponible cuando la app está conectada a la nube.</p>`.s; return; }
+  let token = null;
+  try { token = await store.getFeed(); } catch (e) { box.innerHTML = html`<p class="hint">No se pudo cargar el enlace del calendario.</p>`.s; return; }
+  if (!token) {
+    box.innerHTML = html`<button class="btn btn-primary" type="button" data-feed-new>${icon('calendar')} Conectar con Calendario de iCloud</button>`.s;
+  } else {
+    const url = store.feedUrl(token);
+    const webcal = url.replace(/^https:/, 'webcal:');
+    box.innerHTML = html`
+      <ol class="steps">
+        <li>Abre esta página <b>en el iPhone</b> y toca <b>Agregar al Calendario</b>.</li>
+        <li>Toca <b>Suscribirse</b>. En <b>Cuenta</b>, elige <b>iCloud</b> para que aparezca también en el iPad y el Mac.</li>
+        <li>En <b>Actualización automática</b>, elige <b>Cada 5 minutos</b> o <b>Cada 15 minutos</b>.</li>
+      </ol>
+      <div class="row-btns">
+        <a class="btn btn-primary" href="${webcal}">${icon('calendar')} Agregar al Calendario</a>
+        <button class="btn" type="button" data-feed-copy>Copiar enlace</button>
+        <button class="btn btn-ghost" type="button" data-feed-new>Cambiar enlace</button>
+      </div>
+      <p class="hint">En el Mac: Calendario → Archivo → Nueva suscripción a calendario, y pega el enlace. No compartas el enlace: quien lo tenga puede ver tu agenda (nombres y horarios, nunca registros).</p>`.s;
+    box.querySelector('[data-feed-copy]').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(webcal); toast('Enlace copiado'); } catch { prompt('Copia este enlace:', webcal); }
+    });
+  }
+  box.querySelector('[data-feed-new]')?.addEventListener('click', async () => {
+    if (token) {
+      const ok = await confirmDialog({ title: '¿Cambiar el enlace del calendario?', text: 'El enlace anterior dejará de funcionar y tendrás que suscribirte de nuevo en el iPhone.', options: [{ label: 'Cambiar enlace', value: true, cls: 'btn-primary' }] });
+      if (!ok) return;
+    }
+    try { await store.createFeed(); toast('Enlace del calendario listo'); renderFeed(box); } catch (e) { errorToast(e); }
   });
 }

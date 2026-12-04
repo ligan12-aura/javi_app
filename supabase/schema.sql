@@ -48,3 +48,19 @@ create policy "items: borrar propias" on public.items for delete to authenticate
 -- Nadie sin sesión puede leer nada.
 revoke all on public.items from anon;
 grant select, insert, update, delete on public.items to authenticated;
+
+-- Calendario suscrito (iCloud/iPhone): enlace secreto por cuenta; lo lee la función supabase/functions/ical.
+create table if not exists public.calendar_feeds (
+  token      text primary key check (length(token) >= 32),
+  owner      uuid not null default public.data_owner() references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.calendar_feeds enable row level security;
+drop policy if exists "feeds: leer" on public.calendar_feeds;
+drop policy if exists "feeds: crear" on public.calendar_feeds;
+drop policy if exists "feeds: borrar" on public.calendar_feeds;
+create policy "feeds: leer"   on public.calendar_feeds for select to authenticated using (owner = public.data_owner());
+create policy "feeds: crear"  on public.calendar_feeds for insert to authenticated with check (owner = public.data_owner());
+create policy "feeds: borrar" on public.calendar_feeds for delete to authenticated using (owner = public.data_owner());
+revoke all on public.calendar_feeds from anon;
+grant select, insert, delete on public.calendar_feeds to authenticated;
